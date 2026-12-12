@@ -1,1 +1,17 @@
-{"tileSize": 16, "columns": 12, "rows": 11}
+{
+  "tileSize": 16,
+  "columns": 12,
+  "rows": 11,
+  "name": "Tiny Town",
+  "author": "Kenney",
+  "licence": "CC0",
+  "tileset": {
+    "mode": "plain",
+    "roles": {
+      "floor": [109],
+      "wall": [72, 73, 75, 76, 77, 79],
+      "door": [74, 78, 85, 89],
+      "decal": [2]
+    }
+  }
+}

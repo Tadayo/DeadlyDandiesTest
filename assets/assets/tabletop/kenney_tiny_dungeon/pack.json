@@ -1,1 +1,78 @@
-{"tileSize": 16, "columns": 12, "rows": 11}
+{
+  "tileSize": 16,
+  "columns": 12,
+  "rows": 11,
+  "name": "Tiny Dungeon",
+  "author": "Kenney",
+  "licence": "CC0",
+  "tileset": {
+    "mode": "plain",
+    "roles": {
+      "floor": [48, 49],
+      "wall": [28, 29, 40, 57, 58, 59],
+      "door": [45],
+      "decal": [42]
+    }
+  },
+  "props": {
+    "chest.png": {"tags": ["chest"], "footprint": {"w": 1, "h": 1}, "anchor": "wall", "facing": "intoRoom", "blocksMove": true, "blocksSight": false},
+    "chest_iron.png": {"tags": ["chest"], "footprint": {"w": 1, "h": 1}, "anchor": "wall", "facing": "intoRoom", "blocksMove": true, "blocksSight": false},
+    "chest_open.png": {"tags": ["chest"], "footprint": {"w": 1, "h": 1}, "anchor": "wall", "facing": "intoRoom", "blocksMove": true, "blocksSight": false},
+    "table.png": {"tags": ["table"], "footprint": {"w": 1, "h": 1}, "anchor": "centre", "facing": "free", "blocksMove": true, "blocksSight": false},
+    "stool.png": {"tags": ["stool"], "footprint": {"w": 1, "h": 1}, "anchor": "any", "facing": "free", "blocksMove": false, "blocksSight": false},
+    "anvil.png": {"tags": ["anvil"], "footprint": {"w": 1, "h": 1}, "anchor": "wall", "facing": "alongWall", "blocksMove": true, "blocksSight": false},
+    "bookshelf.png": {"tags": ["shelf"], "footprint": {"w": 1, "h": 2}, "anchor": "wall", "facing": "alongWall", "blocksMove": true, "blocksSight": true},
+    "grave_cross.png": {"tags": ["grave"], "footprint": {"w": 1, "h": 1}, "anchor": "wall", "facing": "intoRoom", "blocksMove": true, "blocksSight": false},
+    "gravestone.png": {"tags": ["grave"], "footprint": {"w": 1, "h": 1}, "anchor": "wall", "facing": "intoRoom", "blocksMove": true, "blocksSight": false},
+    "barrel.png": {"tags": ["barrel"], "footprint": {"w": 1, "h": 1}, "anchor": "corner", "facing": "free", "blocksMove": true, "blocksSight": false},
+    "well.png": {"tags": ["well"], "footprint": {"w": 1, "h": 1}, "anchor": "centre", "facing": "free", "blocksMove": true, "blocksSight": false},
+    "altar.png": {"tags": ["altar"], "footprint": {"w": 1, "h": 1}, "anchor": "centre", "facing": "intoRoom", "blocksMove": true, "blocksSight": false},
+    "pedestal.png": {"tags": ["altar"], "footprint": {"w": 1, "h": 1}, "anchor": "centre", "facing": "free", "blocksMove": true, "blocksSight": false}
+  },
+  "roomTypes": [
+    {
+      "id": "storeroom",
+      "name": "Storeroom",
+      "floor": {"tilesetHash": "59991f735241b5824a51a7d9e144698938a4e983bae09d465427880f811ecd71", "role": "floor"},
+      "doorCount": {"min": 1, "max": 1},
+      "propRules": [
+        {"tags": ["shelf"], "anchor": "wall", "count": {"min": 1, "max": 2}, "required": true},
+        {"tags": ["chest"], "anchor": "wall", "count": {"min": 1, "max": 2}},
+        {"tags": ["barrel"], "anchor": "corner", "count": {"min": 1, "max": 3}}
+      ]
+    },
+    {
+      "id": "barracks",
+      "name": "Barracks",
+      "floor": {"tilesetHash": "59991f735241b5824a51a7d9e144698938a4e983bae09d465427880f811ecd71", "role": "floor"},
+      "doorCount": {"min": 1, "max": 2},
+      "propRules": [
+        {"tags": ["table"], "anchor": "centre", "count": {"min": 1, "max": 1}, "required": true},
+        {"tags": ["stool"], "anchor": "any", "count": {"min": 2, "max": 4}, "minSpacing": 1},
+        {"propIds": ["chest.png", "chest_iron.png"], "anchor": "wall", "count": {"min": 1, "max": 3}}
+      ]
+    },
+    {
+      "id": "shrine",
+      "name": "Shrine",
+      "floor": {"tilesetHash": "59991f735241b5824a51a7d9e144698938a4e983bae09d465427880f811ecd71", "role": "floor"},
+      "doorCount": {"min": 1, "max": 1},
+      "propRules": [
+        {"propIds": ["altar.png"], "anchor": "centre", "count": {"min": 1, "max": 1}, "required": true},
+        {"propIds": ["pedestal.png"], "anchor": "centre", "count": {"min": 0, "max": 2}, "minSpacing": 1},
+        {"tags": ["grave"], "anchor": "wall", "count": {"min": 1, "max": 2}}
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Hall",
+      "floor": {"tilesetHash": "59991f735241b5824a51a7d9e144698938a4e983bae09d465427880f811ecd71", "role": "floor"},
+      "doorCount": {"min": 1, "max": 2},
+      "propRules": [
+        {"tags": ["table"], "anchor": "centre", "count": {"min": 1, "max": 2}, "required": true},
+        {"tags": ["stool"], "anchor": "any", "count": {"min": 2, "max": 6}, "minSpacing": 1},
+        {"tags": ["shelf"], "anchor": "wall", "count": {"min": 0, "max": 2}}
+      ]
+    }
+  ]
+}
