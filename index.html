@@ -44,6 +44,23 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <script>
+    (() => {
+      let canvasKit;
+      Object.defineProperty(window, 'flutterCanvasKit', {
+        configurable: true,
+        get: () => canvasKit,
+        set(loaded) {
+          canvasKit = loaded;
+          const setMaskFilter = loaded.Paint.prototype.setMaskFilter;
+          loaded.Paint.prototype.setMaskFilter = function (filter) {
+            setMaskFilter.call(this, filter);
+            if (filter) queueMicrotask(() => filter.isDeleted() || filter.delete());
+          };
+        },
+      });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
   <noscript>
     <p>Deadly Dandies requires JavaScript to run.</p>
